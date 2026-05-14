@@ -1,0 +1,169 @@
+
+-- ==========================================
+-- INSERTAR DATOS EN CLIENTE
+-- ==========================================
+INSERT INTO CLIENTE
+(CodCliente, NombreCliente, ApellidoCliente, DniCliente, TelefonoCliente, DireccionCliente, CorreoCliente)
+VALUES
+('C001', 'Carlos', 'Ramirez Soto', '45879632', '987654321', 'Av. Los Olivos 245', 'carlos.ramirez@gmail.com'),
+('C002', 'Maria', 'Lopez Torres', '47258963', '912345678', 'Jr. Las Flores 120', 'maria.lopez@gmail.com'),
+('C003', 'Luis', 'Fernandez Rojas', '48632591', '934567890', 'Av. Universitaria 800', 'luis.fernandez@gmail.com'),
+('C004', 'Ana', 'Castillo Perez', '49581236', '956789123', 'Calle San Martin 350', 'ana.castillo@gmail.com'),
+('C005', 'Jorge', 'Mendoza Vargas', '40369852', '978123456', 'Av. Peru 1500', 'jorge.mendoza@gmail.com');
+GO
+
+-- ==========================================
+-- INSERTAR DATOS EN MASCOTA
+-- ==========================================
+INSERT INTO MASCOTA
+(CodMascota, NombreMascota, EspecieMascota, RazaMascota, SexoMascota, FechaNacimiento, ColorMascota, PesoMascota, CodCliente)
+VALUES
+('M001', 'Luna', 'Canino', 'Labrador', 'H', '2020-05-10', 'Dorado', 22.50, 'C001'),
+('M002', 'Rocky', 'Canino', 'Bulldog', 'M', '2019-08-15', 'Blanco', 18.30, 'C002'),
+('M003', 'Michi', 'Felino', 'Siames', 'M', '2021-03-20', 'Crema', 5.20, 'C003'),
+('M004', 'Nala', 'Felino', 'Persa', 'H', '2022-01-12', 'Gris', 4.80, 'C004'),
+('M005', 'Toby', 'Canino', 'Schnauzer', 'M', '2018-11-05', 'Negro', 9.70, 'C005');
+GO
+
+-- ==========================================
+-- INSERTAR DATOS EN VETERINARIO
+-- ==========================================
+INSERT INTO VETERINARIO
+(CodVeterinario, NombreVeterinario, ApellidoVeterinario, DniVeterinario, TelefonoVeterinario, CorreoVeterinario, EspecialidadVeterinario)
+VALUES
+('V001', 'Maria', 'Paredes', '70124589', '945678123', 'maria.paredes@veterinaria.com', 'Medicina general'),
+('V002', 'Pedro', 'Salas', '70253698', '956321478', 'pedro.salas@veterinaria.com', 'Cirugia veterinaria'),
+('V003', 'Carla', 'Vega', '70369852', '987123654', 'carla.vega@veterinaria.com', 'Dermatologia veterinaria'),
+('V004', 'Andres', 'Molina', '70478512', '934781256', 'andres.molina@veterinaria.com', 'Vacunacion'),
+('V005', 'Lucia', 'Herrera', '70589632', '976548213', 'lucia.herrera@veterinaria.com', 'Emergencias');
+GO
+
+-- ==========================================
+-- INSERTAR DATOS EN EMPLEADO
+-- ==========================================
+INSERT INTO EMPLEADO
+(CodEmpleado, NombreEmpleado, ApellidoEmpleado, DniEmpleado, CargoEmpleado, TelefonoEmpleado, CorreoEmpleado, EstadoEmpleado)
+VALUES
+('E001', 'Rosa', 'Diaz', '60124587', 'Recepcionista', '923456789', 'rosa.diaz@veterinaria.com', 'A'),
+('E002', 'Miguel', 'Torres', '60253698', 'Cajero', '934567891', 'miguel.torres@veterinaria.com', 'A'),
+('E003', 'Elena', 'Ramos', '60369852', 'Asistente veterinario', '945678912', 'elena.ramos@veterinaria.com', 'A'),
+('E004', 'Daniel', 'Quispe', '60478521', 'Encargado de inventario', '956789123', 'daniel.quispe@veterinaria.com', 'A'),
+('E005', 'Paola', 'Sanchez', '60589632', 'Administradora', '967891234', 'paola.sanchez@veterinaria.com', 'A');
+GO
+
+-- ==========================================
+-- INSERTAR DATOS EN CITA
+-- ==========================================
+INSERT INTO CITA
+(CodCita, FechaCita, HoraCita, MotivoCita, EstadoCita, CodMascota, CodVeterinario, CodEmpleado)
+VALUES
+('CT001', '2026-05-08', '09:00', 'Consulta general', 'A', 'M001', 'V001', 'E001'),
+('CT002', '2026-05-09', '10:30', 'Vacunacion anual', 'P', 'M002', 'V004', 'E001'),
+('CT003', '2026-05-10', '11:00', 'Revision dermatologica', 'A', 'M003', 'V003', 'E003'),
+('CT004', '2026-05-11', '15:00', 'Emergencia por dolor abdominal', 'A', 'M004', 'V005', 'E001'),
+('CT005', '2026-05-12', '16:30', 'Control post tratamiento', 'P', 'M005', 'V002', 'E003');
+GO
+
+-- ==========================================
+-- INSERTAR DATOS EN HISTORIAL_CLINICO
+-- ==========================================
+INSERT INTO HISTORIAL_CLINICO
+(CodHistorial, FechaRegistro, Sintomas, Diagnostico, Observaciones, CodCita)
+VALUES
+('H001', '2026-05-08', 'Decaimiento y falta de apetito', 'Gastritis leve', 'Se recomienda dieta blanda por 3 dias', 'CT001'),
+('H002', '2026-05-09', 'Sin sintomas', 'Mascota apta para vacunacion', 'Aplicar vacuna anual', 'CT002'),
+('H003', '2026-05-10', 'Picazon y enrojecimiento de piel', 'Dermatitis alergica', 'Evitar contacto con productos irritantes', 'CT003'),
+('H004', '2026-05-11', 'Dolor abdominal y vomitos', 'Infeccion gastrointestinal', 'Realizar seguimiento en 48 horas', 'CT004'),
+('H005', '2026-05-12', 'Mejoria general', 'Recuperacion favorable', 'Continuar tratamiento indicado', 'CT005');
+GO
+
+-- ==========================================
+-- INSERTAR DATOS EN TRATAMIENTO
+-- ==========================================
+INSERT INTO TRATAMIENTO
+(CodTratamiento, DescripcionTratamiento, FechaInicio, FechaFin, Indicaciones, CodHistorial)
+VALUES
+('T001', 'Tratamiento para gastritis leve', '2026-05-08', '2026-05-11', 'Administrar medicamento despues de comida', 'H001'),
+('T002', 'Vacunacion preventiva anual', '2026-05-09', '2026-05-09', 'Observar posibles reacciones durante 24 horas', 'H002'),
+('T003', 'Tratamiento dermatologico', '2026-05-10', '2026-05-17', 'Aplicar crema dos veces al dia', 'H003'),
+('T004', 'Tratamiento gastrointestinal', '2026-05-11', '2026-05-16', 'Administrar antibiotico segun indicacion', 'H004'),
+('T005', 'Control y mantenimiento', '2026-05-12', '2026-05-19', 'Continuar vitaminas y control semanal', 'H005');
+GO
+
+-- ==========================================
+-- INSERTAR DATOS EN INVENTARIO
+-- ==========================================
+INSERT INTO INVENTARIO
+(CodInventario, NombreProducto, TipoProducto, Stock, PrecioCompra, PrecioVenta, FechaVencimiento)
+VALUES
+('I001', 'Antiparasitario Plus', 'Medicamento', 50, 10.00, 18.00, '2027-06-30'),
+('I002', 'Vacuna Antirrabica', 'Medicamento', 30, 22.00, 35.00, '2027-03-15'),
+('I003', 'Antibiotico Vet', 'Medicamento', 40, 15.00, 28.00, '2027-08-20'),
+('I004', 'Crema Dermatologica', 'Medicamento', 25, 12.00, 24.00, '2027-04-10'),
+('I005', 'Vitaminas Pet', 'Medicamento', 60, 8.00, 16.00, '2028-01-05');
+GO
+
+-- ==========================================
+-- INSERTAR DATOS EN MEDICAMENTO
+-- ==========================================
+INSERT INTO MEDICAMENTO
+(CodMedicamento, NombreMedicamento, Presentacion, CodInventario)
+VALUES
+('MD001', 'Antiparasitario Plus', 'Tableta', 'I001'),
+('MD002', 'Vacuna Antirrabica', 'Ampolla', 'I002'),
+('MD003', 'Antibiotico Vet', 'Jarabe 100 ml', 'I003'),
+('MD004', 'Crema Dermatologica', 'Tubo 50 g', 'I004'),
+('MD005', 'Vitaminas Pet', 'Frasco 60 tabletas', 'I005');
+GO
+
+-- ==========================================
+-- INSERTAR DATOS EN TRATAMIENTO_MEDICAMENTO
+-- ==========================================
+INSERT INTO TRATAMIENTO_MEDICAMENTO
+(CodTratamiento, CodMedicamento, Dosis, Frecuencia, Duracion)
+VALUES
+('T001', 'MD001', '1 tableta', 'Cada 24 horas', '3 dias'),
+('T002', 'MD002', '1 dosis', 'Unica aplicacion', '1 dia'),
+('T003', 'MD004', 'Aplicacion externa', 'Cada 12 horas', '7 dias'),
+('T004', 'MD003', '5 ml', 'Cada 12 horas', '5 dias'),
+('T005', 'MD005', '1 tableta', 'Cada 24 horas', '7 dias');
+GO
+
+-- ==========================================
+-- INSERTAR DATOS EN SERVICIO
+-- ==========================================
+INSERT INTO SERVICIO
+(CodServicio, DescripcionServicio, Precio, EstadoServicio)
+VALUES
+('S001', 'Consulta general', 50.00, 'A'),
+('S002', 'Vacunacion antirrabica', 35.00, 'A'),
+('S003', 'Corte de uñas', 15.00, 'A'),
+('S004', 'Baño medicado', 40.00, 'A'),
+('S005', 'Cirugia menor', 120.00, 'A');
+GO
+
+-- ==========================================
+-- INSERTAR DATOS EN FACTURA
+-- ==========================================
+INSERT INTO FACTURA
+(CodFactura, NumFactura, FechaFactura, MetodoPago, EstadoFactura, CodCliente, CodMascota, CodVeterinario, CodEmpleado)
+VALUES
+('F001', 'F001-000125', '2026-05-08', 'Efectivo', 'E', 'C001', 'M001', 'V001', 'E002'),
+('F002', 'F001-000126', '2026-05-09', 'Yape', 'E', 'C002', 'M002', 'V004', 'E002'),
+('F003', 'F001-000127', '2026-05-10', 'Tarjeta', 'E', 'C003', 'M003', 'V003', 'E002'),
+('F004', 'F001-000128', '2026-05-11', 'Transferencia', 'E', 'C004', 'M004', 'V005', 'E002'),
+('F005', 'F001-000129', '2026-05-12', 'Plin', 'E', 'C005', 'M005', 'V002', 'E002');
+GO
+
+-- ==========================================
+-- INSERTAR DATOS EN DETALLE_FACTURA
+-- ==========================================
+INSERT INTO DETALLE_FACTURA
+(CodFactura, CodServicio, Cantidad, PrecioUnitario)
+VALUES
+('F001', 'S001', 1, 50.00),
+('F002', 'S002', 1, 35.00),
+('F003', 'S004', 1, 40.00),
+('F004', 'S005', 1, 120.00),
+('F005', 'S003', 1, 15.00);
+GO

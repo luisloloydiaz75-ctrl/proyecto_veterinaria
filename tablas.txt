@@ -1,0 +1,254 @@
+CREATE DATABASE BD_VETERINARIA;
+USE BD_VETERINARIA;
+GO
+
+-- ==========================================
+-- TABLA CLIENTE
+-- ==========================================
+CREATE TABLE CLIENTE (
+    CodCliente VARCHAR(5) PRIMARY KEY,
+    NombreCliente VARCHAR(50) NOT NULL,
+    ApellidoCliente VARCHAR(50) NOT NULL,
+    DniCliente CHAR(8) NOT NULL UNIQUE,
+    TelefonoCliente CHAR(9) NOT NULL,
+    DireccionCliente VARCHAR(120),
+    CorreoCliente VARCHAR(100),
+
+    CHECK (DniCliente LIKE '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'),
+    CHECK (TelefonoCliente LIKE '9[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
+);
+GO
+
+-- ==========================================
+-- TABLA MASCOTA
+-- ==========================================
+CREATE TABLE MASCOTA (
+    CodMascota VARCHAR(5) PRIMARY KEY,
+    NombreMascota VARCHAR(50) NOT NULL,
+    EspecieMascota VARCHAR(50) NOT NULL,
+    RazaMascota VARCHAR(50),
+    SexoMascota CHAR(1) NOT NULL,
+    FechaNacimiento DATE,
+    ColorMascota VARCHAR(40),
+    PesoMascota DECIMAL(5,2),
+    CodCliente VARCHAR(5) NOT NULL,
+
+    FOREIGN KEY (CodCliente)
+        REFERENCES CLIENTE(CodCliente),
+
+    CHECK (SexoMascota IN ('M','H')),
+    CHECK (PesoMascota IS NULL OR PesoMascota > 0)
+);
+GO
+
+-- ==========================================
+-- TABLA VETERINARIO
+-- ==========================================
+CREATE TABLE VETERINARIO (
+    CodVeterinario VARCHAR(5) PRIMARY KEY,
+    NombreVeterinario VARCHAR(50) NOT NULL,
+    ApellidoVeterinario VARCHAR(50) NOT NULL,
+    DniVeterinario CHAR(8) NOT NULL UNIQUE,
+    TelefonoVeterinario CHAR(9),
+    CorreoVeterinario VARCHAR(100),
+    EspecialidadVeterinario VARCHAR(80) NOT NULL,
+
+    CHECK (DniVeterinario LIKE '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]')
+);
+GO
+
+-- ==========================================
+-- TABLA EMPLEADO
+-- ==========================================
+CREATE TABLE EMPLEADO (
+    CodEmpleado VARCHAR(5) PRIMARY KEY,
+    NombreEmpleado VARCHAR(50) NOT NULL,
+    ApellidoEmpleado VARCHAR(50) NOT NULL,
+    DniEmpleado CHAR(8) NOT NULL UNIQUE,
+    CargoEmpleado VARCHAR(50) NOT NULL,
+    TelefonoEmpleado CHAR(9),
+    CorreoEmpleado VARCHAR(100),
+    EstadoEmpleado CHAR(1) DEFAULT 'A',
+
+    CHECK (DniEmpleado LIKE '[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]'),
+    CHECK (EstadoEmpleado IN ('A','I'))
+);
+GO
+
+-- ==========================================
+-- TABLA CITA
+-- ==========================================
+CREATE TABLE CITA (
+    CodCita VARCHAR(5) PRIMARY KEY,
+    FechaCita DATE NOT NULL,
+    HoraCita TIME NOT NULL,
+    MotivoCita VARCHAR(150) NOT NULL,
+    EstadoCita CHAR(1) DEFAULT 'P',
+    CodMascota VARCHAR(5) NOT NULL,
+    CodVeterinario VARCHAR(5) NOT NULL,
+    CodEmpleado VARCHAR(5) NOT NULL,
+
+    FOREIGN KEY (CodMascota)
+        REFERENCES MASCOTA(CodMascota),
+
+    FOREIGN KEY (CodVeterinario)
+        REFERENCES VETERINARIO(CodVeterinario),
+
+    FOREIGN KEY (CodEmpleado)
+        REFERENCES EMPLEADO(CodEmpleado),
+
+    CHECK (EstadoCita IN ('P','A','C'))
+);
+GO
+
+-- ==========================================
+-- TABLA HISTORIAL_CLINICO
+-- ==========================================
+CREATE TABLE HISTORIAL_CLINICO (
+    CodHistorial VARCHAR(5) PRIMARY KEY,
+    FechaRegistro DATE DEFAULT GETDATE(),
+    Sintomas VARCHAR(200),
+    Diagnostico VARCHAR(200) NOT NULL,
+    Observaciones VARCHAR(250),
+    CodCita VARCHAR(5) NOT NULL UNIQUE,
+
+    FOREIGN KEY (CodCita)
+        REFERENCES CITA(CodCita)
+);
+GO
+
+-- ==========================================
+-- TABLA TRATAMIENTO
+-- ==========================================
+CREATE TABLE TRATAMIENTO (
+    CodTratamiento VARCHAR(5) PRIMARY KEY,
+    DescripcionTratamiento VARCHAR(200) NOT NULL,
+    FechaInicio DATE NOT NULL,
+    FechaFin DATE NULL,
+    Indicaciones VARCHAR(250),
+    CodHistorial VARCHAR(5) NOT NULL,
+
+    FOREIGN KEY (CodHistorial)
+        REFERENCES HISTORIAL_CLINICO(CodHistorial)
+);
+GO
+
+-- ==========================================
+-- TABLA INVENTARIO
+-- ==========================================
+CREATE TABLE INVENTARIO (
+    CodInventario VARCHAR(5) PRIMARY KEY,
+    NombreProducto VARCHAR(100) NOT NULL,
+    TipoProducto VARCHAR(50) NOT NULL,
+    Stock INT DEFAULT 0,
+    PrecioCompra DECIMAL(10,2) NOT NULL,
+    PrecioVenta DECIMAL(10,2) NOT NULL,
+    FechaVencimiento DATE,
+
+    CHECK (Stock >= 0),
+    CHECK (PrecioCompra > 0),
+    CHECK (PrecioVenta > 0)
+);
+GO
+
+-- ==========================================
+-- TABLA MEDICAMENTO
+-- ==========================================
+CREATE TABLE MEDICAMENTO (
+    CodMedicamento VARCHAR(5) PRIMARY KEY,
+    NombreMedicamento VARCHAR(80) NOT NULL,
+    Presentacion VARCHAR(80),
+    CodInventario VARCHAR(5) NOT NULL,
+
+    FOREIGN KEY (CodInventario)
+        REFERENCES INVENTARIO(CodInventario)
+);
+GO
+
+-- ==========================================
+-- TABLA TRATAMIENTO_MEDICAMENTO
+-- ==========================================
+CREATE TABLE TRATAMIENTO_MEDICAMENTO (
+    CodTratamiento VARCHAR(5) NOT NULL,
+    CodMedicamento VARCHAR(5) NOT NULL,
+    Dosis VARCHAR(80) NOT NULL,
+    Frecuencia VARCHAR(80),
+    Duracion VARCHAR(80),
+
+    PRIMARY KEY (CodTratamiento, CodMedicamento),
+
+    FOREIGN KEY (CodTratamiento)
+        REFERENCES TRATAMIENTO(CodTratamiento),
+
+    FOREIGN KEY (CodMedicamento)
+        REFERENCES MEDICAMENTO(CodMedicamento)
+);
+GO
+
+-- ==========================================
+-- TABLA SERVICIO
+-- ==========================================
+CREATE TABLE SERVICIO (
+    CodServicio VARCHAR(5) PRIMARY KEY,
+    DescripcionServicio VARCHAR(100) NOT NULL,
+    Precio DECIMAL(10,2) NOT NULL,
+    EstadoServicio CHAR(1) DEFAULT 'A',
+
+    CHECK (Precio > 0),
+    CHECK (EstadoServicio IN ('A','I'))
+);
+GO
+
+-- ==========================================
+-- TABLA FACTURA
+-- ==========================================
+CREATE TABLE FACTURA (
+    CodFactura VARCHAR(5) PRIMARY KEY,
+    NumFactura VARCHAR(15) NOT NULL UNIQUE,
+    FechaFactura DATE DEFAULT GETDATE(),
+    MetodoPago VARCHAR(30) NOT NULL,
+    EstadoFactura CHAR(1) DEFAULT 'E',
+    CodCliente VARCHAR(5) NOT NULL,
+    CodMascota VARCHAR(5) NOT NULL,
+    CodVeterinario VARCHAR(5) NOT NULL,
+    CodEmpleado VARCHAR(5) NOT NULL,
+
+    FOREIGN KEY (CodCliente)
+        REFERENCES CLIENTE(CodCliente),
+
+    FOREIGN KEY (CodMascota)
+        REFERENCES MASCOTA(CodMascota),
+
+    FOREIGN KEY (CodVeterinario)
+        REFERENCES VETERINARIO(CodVeterinario),
+
+    FOREIGN KEY (CodEmpleado)
+        REFERENCES EMPLEADO(CodEmpleado),
+
+    CHECK (MetodoPago IN ('Efectivo', 'Tarjeta', 'Yape', 'Plin', 'Transferencia')),
+    CHECK (EstadoFactura IN ('E','A'))
+);
+GO
+
+-- ==========================================
+-- TABLA DETALLE_FACTURA
+-- ==========================================
+CREATE TABLE DETALLE_FACTURA (
+    CodFactura VARCHAR(5) NOT NULL,
+    CodServicio VARCHAR(5) NOT NULL,
+    Cantidad INT NOT NULL,
+    PrecioUnitario DECIMAL(10,2) NOT NULL,
+    Subtotal AS (Cantidad * PrecioUnitario),
+
+    PRIMARY KEY (CodFactura, CodServicio),
+
+    FOREIGN KEY (CodFactura)
+        REFERENCES FACTURA(CodFactura),
+
+    FOREIGN KEY (CodServicio)
+        REFERENCES SERVICIO(CodServicio),
+
+    CHECK (Cantidad > 0),
+    CHECK (PrecioUnitario > 0)
+);
+GO
